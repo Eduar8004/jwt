@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:jwt_ucompesar/models/login_response_model.dart';
 
 class Repository {
-  Future<LoginResponseModel> serviceLogin() async {
+  Future<LoginResponseModel> serviceLogin(String email, String pass) async {
     late LoginResponseModel respose;
     final prefs = await SharedPreferences.getInstance();
     final key = 'token';
@@ -18,7 +18,7 @@ class Repository {
     // Await the http get response, then decode the json-formatted response.
     var response = await http.post(
       url,
-      body: {"email": "john@mail.com", "password": "changeme"},
+      body: {"email": email, "password": pass},
     );
     if (response.statusCode == 201) {
       var jsonResponse = jsonDecode(response.body) as Map<String, dynamic>;

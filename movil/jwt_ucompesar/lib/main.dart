@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jwt_ucompesar/data/repository.dart';
+import 'package:jwt_ucompesar/views/home_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,6 +32,7 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   String usuario = '';
+  String pass = '';
   Repository repository = Repository();
   late TextEditingController _emailCtrl;
   late TextEditingController _passwordCtrl;
@@ -47,13 +49,26 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
+      body: Stack(
         children: [
-          Padding(padding: const EdgeInsets.all(8.0), child: _email()),
-          Padding(padding: const EdgeInsets.all(8.0), child: _pass()),
-          botonLogin(),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+                colors: [Colors.red, Colors.blue],
+              ),
+            ),
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(padding: const EdgeInsets.all(8.0), child: _email()),
+              Padding(padding: const EdgeInsets.all(8.0), child: _pass()),
+              botonLogin(),
+            ],
+          ),
         ],
       ),
     );
@@ -69,7 +84,7 @@ class _LoginState extends State<Login> {
       controller: _passwordCtrl,
       style: TextStyle(
         fontSize: 14,
-        color: Colors.black,
+        color: Colors.white,
         fontWeight: FontWeight.bold,
       ),
       decoration: InputDecoration(
@@ -85,7 +100,7 @@ class _LoginState extends State<Login> {
         hintText: 'Ingresa tu contraseña',
         filled: true,
       ),
-      onChanged: (value) {},
+      onTap: () {},
     );
   }
 
@@ -98,7 +113,7 @@ class _LoginState extends State<Login> {
       controller: _emailCtrl,
       style: TextStyle(
         fontSize: 14,
-        color: Colors.black,
+        color: Colors.white,
         fontWeight: FontWeight.bold,
       ),
       decoration: InputDecoration(
@@ -114,7 +129,7 @@ class _LoginState extends State<Login> {
         hintText: 'Ingresa tu email',
         filled: true,
       ),
-      onChanged: (value) {},
+      onTap: () {},
     );
   }
 
@@ -140,8 +155,17 @@ class _LoginState extends State<Login> {
   }
 
   void getToken() async {
-    final q = await repository.serviceLogin();
+    final q = await repository.serviceLogin(
+      _emailCtrl.text,
+      _passwordCtrl.text,
+    );
     repository.save(q.accessToken);
-    repository.serviceUser();
+    final s = await repository.serviceUser();
+    if (s.role != '') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomeView(usuario: s)),
+      );
+    }
   }
 }
