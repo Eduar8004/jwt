@@ -64,6 +64,7 @@ class _LoginState extends State<Login> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              const Icon(Icons.run_circle, size: 200, color: Colors.white),
               Padding(padding: const EdgeInsets.all(8.0), child: _email()),
               Padding(padding: const EdgeInsets.all(8.0), child: _pass()),
               botonLogin(),
@@ -96,7 +97,7 @@ class _LoginState extends State<Login> {
           borderRadius: BorderRadius.circular(8.0),
           borderSide: BorderSide(color: Colors.black),
         ),
-        // hintStyle: TextStyle(color: lightColorScheme.secondary),
+        hintStyle: TextStyle(color: Colors.white),
         hintText: 'Ingresa tu contraseña',
         filled: true,
       ),
@@ -125,7 +126,7 @@ class _LoginState extends State<Login> {
           borderRadius: BorderRadius.circular(8.0),
           borderSide: BorderSide(color: Colors.black),
         ),
-        // hintStyle: TextStyle(color: lightColorScheme.secondary),
+        hintStyle: TextStyle(color: Colors.white),
         hintText: 'Ingresa tu email',
         filled: true,
       ),
@@ -148,7 +149,9 @@ class _LoginState extends State<Login> {
         ),
         child: SizedBox(
           //width: context.getSize().width * 0.25,
-          child: const Center(child: Text('Login')),
+          child: const Center(
+            child: Text('Login', style: TextStyle(color: Colors.white)),
+          ),
         ),
       ),
     );

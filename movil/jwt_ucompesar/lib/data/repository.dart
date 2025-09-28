@@ -1,4 +1,5 @@
 import 'package:http/http.dart' as http;
+import 'package:jwt_ucompesar/models/products_model.dart';
 import 'package:jwt_ucompesar/models/user_response_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
@@ -53,6 +54,28 @@ class Repository {
     return respose;
   }
 
+  Future<List<EncryptTokenModel>> serviceProducts() async {
+    List<EncryptTokenModel> elements = [];
+    late EncryptTokenModel product;
+    final prefs = await SharedPreferences.getInstance();
+    // This example uses the Google Books API to search for books about http.
+    // https://developers.google.com/books/docs/overview
+    var url = Uri.parse('https://api.escuelajs.co/api/v1/products');
+
+    // Await the http get response, then decode the json-formatted response.
+    var response = await http.get(url);
+    if (response.statusCode == 200) {
+      var jsonResponse = jsonDecode(response.body);
+      for (var element in jsonResponse) {
+        product = EncryptTokenModel.fromJson(element);
+        elements.add(product);
+      }
+    } else {
+      print('Request failed with status: ${response.statusCode}.');
+    }
+    return elements;
+  }
+
   save(String token) async {
     final prefs = await SharedPreferences.getInstance();
     final key = 'token';
@@ -63,6 +86,13 @@ class Repository {
   read() async {
     final prefs = await SharedPreferences.getInstance();
     final key = 'token';
+    final value = prefs.get(key) ?? 0;
+    print('read : $value');
+  }
+
+  shoppingCart() async {
+    final prefs = await SharedPreferences.getInstance();
+    final key = 'shopping';
     final value = prefs.get(key) ?? 0;
     print('read : $value');
   }
